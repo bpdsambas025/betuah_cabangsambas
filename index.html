@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>SIMULASI TASERNA BETUAH CABANG SAMBAS</title>
+  <style>
+    body {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(135deg, #a8dadc, #457b9d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #f1faee;
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 480px;
+      position: relative;
+    }
+
+    .calculator img {
+      width: 100px;   /* ukuran logo */
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .calculator h2 {
+      margin-bottom: 20px;
+      color: #1d3557;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 95%;
+      padding: 15px;
+      margin: 15px 0 5px 0;
+      border: 3px solid #457b9d;
+      border-radius: 12px;
+      text-align: right;
+      font-size: 20px;
+    }
+
+    .warning-box {
+      margin-top: 5px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #e63946;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      background: #ffb703;
+      color: #1d3557;
+      padding: 22px;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.4);
+      transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      background: #fb8500;
+      color: #fff;
+      transform: scale(1.15);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.5);
+    }
+
+    .check-btn {
+      grid-column: span 2;
+      border-radius: 30px;
+      background: #2a9d8f;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .result-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      gap: 15px;
+    }
+
+    .result-box {
+      flex: 1;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2a9d8f, #48cae4);
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .footer-marquee {
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      width: 100%;
+      font-size: 12px;
+      color: #1d3557;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <!-- Logo PNG di atas judul -->
+    <img src="icon.png" alt="Logo TASERNA BETUAH">
+    <h2>SIMULASI TASERNA BETUAH CABANG SAMBAS</h2>
+    <input type="text" id="display" placeholder="Masukkan nominal penempatan">
+    <div class="warning-box" id="warning">Ayo tambah lagi saldo kamu, minimum simpanan adalah 10 juta</div>
+    <div class="buttons">
+      <!-- tombol angka -->
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button onclick="appendNumber('0')">0</button>
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button onclick="backspace()">⌫</button>
+      <button class="check-btn" onclick="calculate()">Cek Simulasi</button>
+    </div>
+    <div class="result-container">
+      <div class="result-box" id="hasil6">Nett 6 bulan: -</div>
+      <div class="result-box" id="hasil12">Nett 12 bulan: -</div>
+    </div>
+    <marquee class="footer-marquee">untuk keperluan simulasi seksi dana cabang sambas</marquee>
+  </div>
+
+  <script>
+    function appendNumber(num) {
+      document.getElementById('display').value += num;
+    }
+    function clearDisplay() {
+      document.getElementById('display').value = '';
+      document.getElementById('hasil6').innerText = "Nett 6 bulan: -";
+      document.getElementById('hasil12').innerText = "Nett 12 bulan: -";
+      document.getElementById('warning').style.display = "none";
+    }
+    function backspace() {
+      let current = document.getElementById('display').value;
+      document.getElementById('display').value = current.slice(0, -1);
+    }
+    function formatNumber(num) {
+      return num.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+    function calculate() {
+      const nominal = parseFloat(document.getElementById('display').value);
+      if (isNaN(nominal)) {
+        document.getElementById('hasil6').innerText = "Masukkan angka valid!";
+        document.getElementById('hasil12').innerText = "";
+        document.getElementById('warning').style.display = "none";
+        return;
+      }
+      if (nominal < 10000000) {
+        document.getElementById('warning').style.display = "block";
+        document.getElementById('hasil6').innerText = "Nett 6 bulan: -";
+        document.getElementById('hasil12').innerText = "Nett 12 bulan: -";
+        return;
+      } else {
+        document.getElementById('warning').style.display = "none";
+      }
+
+      let rate6, rate12;
+      if (nominal <= 50000000) {
+        rate6 = 0.0189863; rate12 = 0.0379726;
+      } else if (nominal <= 100000000) {
+        rate6 = 0.01849315; rate12 = 0.0369863;
+      } else if (nominal < 500000000) {
+        rate6 = 0.01849315; rate12 = 0.0369863;
+      } else if (nominal == 500000000) {
+        rate6 = 0.01726027; rate12 = 0.0345205;
+      } else if (nominal <= 1000000000) {
+        rate6 = 0.0160274; rate12 = 0.032055;
+      } else {
+        rate6 = 0.0135616; rate12 = 0.027123;
+      }
+
+      const cashback6 = nominal * rate6;
+      const cashback12 = nominal * rate12;
+      const nett6 = cashback6 * 0.8;
+      const nett12 = cashback12 * 0.8;
+
+      document.getElementById('hasil6').innerText = "Nett 6 bulan: Rp " + formatNumber(nett6);
+      document.getElementById('hasil12').innerText = "Nett 12 bulan: Rp " + formatNumber(nett12);
+    }
+  </script>
+</body>
+</html>
